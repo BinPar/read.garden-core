@@ -21,6 +21,7 @@ import setAnimationsEnabled from '@/utils/actions/setAnimationsEnabledAction';
 import increaseBrightness from '@/utils/actions/increaseBrightnessAction';
 import decreaseBrightness from '@/utils/actions/decreaseBrightnessAction';
 import setBrightness from '@/utils/actions/setBrightnessAction';
+import setSignedQuery from '@/utils/actions/setSignedQuery';
 
 const actions: Actions = {
   setTheme,
@@ -44,6 +45,7 @@ const actions: Actions = {
   increaseBrightness,
   decreaseBrightness,
   setBrightness,
+  setSignedQuery,
 };
 
 export default actions;

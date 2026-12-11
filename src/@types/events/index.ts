@@ -14,6 +14,17 @@ export interface ContentLoaded {
   contentSlug: string;
 }
 
+/**
+ * A content could not be downloaded (e.g. CloudFront 403 because the
+ * signature is missing or expired). The host app may renew the signature
+ * with the `setSignedQuery` action, which retries the failed content.
+ */
+export interface ContentDownloadError {
+  type: 'contentDownloadError';
+  contentSlug: string;
+  error: string;
+}
+
 export interface OnUserSelect {
   type: 'onUserSelect';
 }
@@ -57,6 +68,7 @@ export interface OnNoteEdit {
 
 export type CoreEvent =
   | ContentLoaded
+  | ContentDownloadError
   | OnUserSelect
   | OnLinkClick
   | OnNewHighlight

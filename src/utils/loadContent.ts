@@ -7,7 +7,31 @@ import preloadInBackground from '@/utils/preloadInBackground';
 import renderContent from '@/utils/renderContent';
 import { getState, updateState } from '@/utils/state';
 
+/**
+ * Content whose download failed (kept so it can be retried, e.g. once the
+ * host app renews the CDN signature with the `setSignedQuery` action).
+ */
+let failedContent: CoreContent | undefined;
+
+export const getFailedContent = () => failedContent;
+
+const notifyDownloadError = (
+  content: CoreContent,
+  ex: unknown,
+  contentToRetry: CoreContent = content,
+) => {
+  failedContent = contentToRetry;
+  genericCatch('Exception downloading HTML')(ex);
+  dispatchEvent({
+    type: 'contentDownloadError',
+    contentSlug: content.slug,
+    error: ex instanceof Error ? ex.message : String(ex),
+  });
+};
+
 const loadContent = (content: CoreContent) => {
+  // Loading another content supersedes any previous failure
+  failedContent = undefined;
   const state = getState();
   const config = getConfig();
 
@@ -33,7 +57,7 @@ const loadContent = (content: CoreContent) => {
               config.baseUrl,
             );
           } catch (ex) {
-            genericCatch('Exception downloading RIGHT HTML')(ex);
+            notifyDownloadError(rightContent, ex, content);
           }
 
           rightContent.html = htmlR;
@@ -86,7 +110,7 @@ const loadContent = (content: CoreContent) => {
           genericCatch('Exception loading HTML'),
         );
       })
-      .catch(genericCatch('Exception downloading HTML'));
+      .catch((ex: unknown) => notifyDownloadError(content, ex));
   }
 };
 

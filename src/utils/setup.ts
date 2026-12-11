@@ -15,13 +15,14 @@ import setupFlowEvents from '@/utils/flow/setupEvents';
 import hideMenuNote from '@/utils/hideNoteMenu';
 import hideSelectionMenu from '@/utils/hideSelectionMenu';
 import loadContentBySlug from '@/utils/loadContentBySlug';
+import loadContentStyles from '@/utils/loadContentStyles';
 import redrawHighlights from '@/utils/redrawHighlights';
 import setupCssVars from '@/utils/setupCssVars';
 import setupDomElements from '@/utils/setupDomElements';
 import setupDomEvents from '@/utils/setupDomEvents';
 import setupSelectionMenu from '@/utils/setupSelectionMenu';
 import showNoteMenu from '@/utils/showNoteMenu';
-import { getState, init as initState, updateState } from '@/utils/state';
+import { getState, init as initState } from '@/utils/state';
 import { addPropertyChangeListener } from '@/utils/state/propertyChangeListener';
 import updateProgress from '@/utils/updateProgress';
 
@@ -36,29 +37,10 @@ const setup = (initialOptions: Options) => {
   state.container.classList.add(state.theme);
 
   if (initialOptions.jsonData?.cssURL && initialOptions.baseUrl) {
-    const link = domElements.doc.createElement('link');
-    link.rel = 'stylesheet';
-    link.type = 'text/css';
-    link.href = `${initialOptions.baseUrl}/${initialOptions.jsonData.cssURL}`;
-    const onFinish = () => {
-      updateState((current) => {
-        if (
-          current.coreCssLoaded &&
-          (current.layout === 'fixed' || current.fontsCssLoaded)
-        ) {
-          return { contentCssLoaded: true, loadingStyles: false };
-        }
-        return { contentCssLoaded: true };
-      });
-    };
-
-    link.onload = onFinish;
-    link.onerror = (ex) => {
-      console.error('Error loading content styles', ex);
-      onFinish();
-    };
-
-    domElements.doc.head.appendChild(link);
+    loadContentStyles(
+      domElements.doc,
+      `${initialOptions.baseUrl}/${initialOptions.jsonData.cssURL}`,
+    );
   }
 
   domElements.container.classList.add(config.layout);

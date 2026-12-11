@@ -4,11 +4,9 @@ import getDomainForImages from '@/utils/getDomainForImages';
 import loadContentFromIframe from '@/utils/loadContentFromIframe';
 import preloadImages from '@/utils/preloadImages';
 import requestIdleCallback from '@/utils/requestIdleCallback';
+import { getCdnCredentials, signUrl } from '@/utils/signedUrl';
 import { getState } from '@/utils/state';
-import {
-  getWorker,
-  type DownloadWorkerResponse,
-} from '@/utils/workers/download';
+import { requestDownload } from '@/utils/workers/download';
 
 const preloadInBackground = () => {
   requestIdleCallback(() => {
@@ -106,22 +104,23 @@ const preloadInBackground = () => {
     }
 
     const domain = getDomainForImages();
-    const worker = getWorker();
 
-    worker.onmessage = function (e) {
-      const { html, images } = e.data as DownloadWorkerResponse;
-      state.loadingContents.delete(content.order);
-      content.html = html;
-      state.pendingContents.delete(content.order);
-      preloadInBackground();
-      preloadImages(images);
-    };
-
-    worker.onerror = function (e) {
-      console.error('Error at download worker: ', e);
-    };
-
-    worker.postMessage({ url, replacements: [['%%CDN%%', domain]] });
+    requestDownload(signUrl(url), [['%%CDN%%', domain]], getCdnCredentials())
+      .then(({ html, images }) => {
+        state.loadingContents.delete(content.order);
+        content.html = html;
+        state.pendingContents.delete(content.order);
+        preloadInBackground();
+        preloadImages(images);
+      })
+      .catch((ex: Error) => {
+        // Keep it pending so it can be downloaded again later (e.g. after the
+        // signature is renewed); do not keep preloading with a failing request
+        state.loadingContents.delete(content.order);
+        console.error(
+          `Error preloading content ${content.slug}: ${ex.message}`,
+        );
+      });
   });
 };
 

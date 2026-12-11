@@ -35,6 +35,13 @@ export interface CommonConfig {
   initAnimationsEnabled?: boolean;
   hideSnapText?: boolean;
   localBaseUrl?: string;
+  /**
+   * CloudFront signature as query string (`Key-Pair-Id=...&Policy=...&Signature=...`).
+   * When set, it is appended to every CDN request instead of relying on
+   * signed cookies (needed in hosts where third-party cookies are not sent,
+   * such as the mobile app on iOS 27+).
+   */
+  signedQuery?: string;
   jsonData?: JsonData;
   initialContentSlug?: string;
   selectionMenuOptions?: SelectionOption[];
@@ -60,6 +67,7 @@ export type OptionsMainKeys =
   | 'eventHandler'
   | 'baseUrl'
   | 'localBaseUrl'
+  | 'signedQuery'
   | 'customRouteForImages'
   | 'jsonData'
   | 'lang'

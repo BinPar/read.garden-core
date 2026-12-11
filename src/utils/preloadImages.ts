@@ -1,3 +1,4 @@
+import { signUrl } from '@/utils/signedUrl';
 import { getState } from '@/utils/state';
 
 const preloadImages = (images?: string[]) => {
@@ -7,7 +8,8 @@ const preloadImages = (images?: string[]) => {
       const src = images[i];
       if (src) {
         const image = new Image();
-        image.src = src;
+        image.referrerPolicy = 'no-referrer';
+        image.src = signUrl(src);
         state.preload.appendChild(image);
       }
     }

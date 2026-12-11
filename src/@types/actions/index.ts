@@ -112,7 +112,16 @@ export interface RemoveHighlights {
   ids: (string | number)[];
 }
 
+export interface SetSignedQuery {
+  type: 'setSignedQuery';
+  /**
+   * New CloudFront signature (`Key-Pair-Id=...&Policy=...&Signature=...`)
+   */
+  signedQuery: string;
+}
+
 export type Action =
+  | SetSignedQuery
   | SetTheme
   | DrawHighlights
   | RemoveHighlights

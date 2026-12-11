@@ -39,6 +39,7 @@ export const init = (initialOptions: Options) => {
       initialOptions.options.uiModeLeft ?? defaultCommonConfig.uiModeLeft,
     baseUrl: initialOptions.baseUrl,
     localBaseUrl: initialOptions.localBaseUrl,
+    signedQuery: initialOptions.signedQuery,
     customRouteForImages: initialOptions.customRouteForImages,
     jsonData: initialOptions.jsonData,
     selectionMenuOptions: initialOptions.options.selectionMenuOptions,
