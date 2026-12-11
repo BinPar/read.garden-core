@@ -177,6 +177,9 @@ body {
   padding-left: var(--fixed-left, 0);
   padding-top: var(--fixed-top, 0);
   will-change: padding-left, padding-top;
+  /* The scaled page is drawn with a transform, so its unscaled layout box and
+     anything overflowing the page must not extend the scrollable area */
+  overflow: hidden;
 }
 
 .fixed.paginated #fixed-content-transform {

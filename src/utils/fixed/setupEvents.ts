@@ -38,8 +38,12 @@ const getFixedContentTransform = () => {
 
 const updateFixedLayoutSize = () => {
   const element = getFixedContentTransform();
-  const layoutWidth = element.scrollWidth || element.clientWidth;
-  const layoutHeight = element.scrollHeight || element.clientHeight;
+  // Use the layout box of the page(s), not scrollWidth/scrollHeight: those
+  // include whatever overflows the page (e.g. absolutely positioned text
+  // spans past the page edge), which WebKit (iOS) adds to the scrollable
+  // area, leaving an empty strip when scrolling to the right
+  const layoutWidth = element.offsetWidth || element.clientWidth;
+  const layoutHeight = element.offsetHeight || element.clientHeight;
   const width = layoutWidth * scale;
   const height = layoutHeight * scale;
 
