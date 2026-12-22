@@ -34,7 +34,9 @@ const updateColumnNumber = () => {
   const { container } = state;
 
   const containerRect = container.getBoundingClientRect();
-  const containerWidth = Math.floor(containerRect.width);
+  // Do not round: Android widths are often fractional (411.43px) and the error
+  // adds up on every page, creating a blank last page that blocks the swipe
+  const containerWidth = containerRect.width;
 
   const charWidth = fontSize / charWidthFactor;
   const minColumnWidth = Math.min(
