@@ -16,6 +16,15 @@ let failed = false;
  */
 export const contentStylesFailed = () => failed;
 
+/**
+ * Flags the book styles as failed because of its fonts, see `waitForFonts`.
+ */
+export const setContentStylesFailed = () => {
+  failed = true;
+};
+
+export const hasContentStyles = () => !!cssUrl;
+
 const onFinish = () => {
   updateState((current) => {
     if (

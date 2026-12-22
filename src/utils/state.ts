@@ -128,6 +128,7 @@ export const init = (
       layout: 'flow',
       fontSize: config.fontSize,
       fontFamily: config.fontFamily,
+      usesBookFonts: false,
       lineHeight: config.lineHeight,
       textAlign: config.textAlign,
       previousContent: initialOptions.options.initialContentSlug ?? null,

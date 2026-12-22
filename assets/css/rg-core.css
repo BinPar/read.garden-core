@@ -204,9 +204,18 @@ body {
   cursor: auto;
 }
 
+/*
+ * The reader font goes on the parent of the book root, never on the root itself:
+ * text with a font embedded in the book is only readable with that font (it is
+ * obfuscated with a per-book dictionary, or not obfuscated at all), so the book
+ * styles must win. Any other text inherits the reader font.
+ */
+.flow #content {
+  font-family: var(--font-family);
+}
+
 .flow #content>div:first-child {
   font-size: var(--font-size);
-  font-family: var(--font-family);
 }
 
 .flow #content>div:first-child * {

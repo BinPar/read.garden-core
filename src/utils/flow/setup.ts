@@ -6,6 +6,8 @@ import waitForRender from '@/utils/waitForRender';
 import { addPropertyChangeListener } from '@/utils/state/propertyChangeListener';
 import preloadFonts from '@/utils/flow/preloadFonts';
 import setupSnaps from '@/utils/flow/setupSnaps';
+import waitForFonts from '@/utils/flow/waitForFonts';
+import { hasContentStyles } from '@/utils/loadContentStyles';
 import removeCssVariable from '@/tools/removeCssVariable';
 import isWebKit from '@/tools/isWebKit';
 
@@ -86,16 +88,22 @@ const updateColumnNumber = () => {
 };
 
 export const flowSetup = (checkColumns = false, pageLayoutChange = false) => {
+  if (getState().loadingStyles && hasContentStyles()) {
+    // The text may be unreadable without the book styles. The cssLoaded listener
+    // lays the chapter out once they are ready
+    return;
+  }
+
   if (checkColumns) {
     window.requestAnimationFrame(() => {
       updateColumnNumber();
       window.requestAnimationFrame(() => {
-        setupSnaps(pageLayoutChange);
+        waitForFonts(() => setupSnaps(pageLayoutChange));
       });
     });
   } else {
     window.requestAnimationFrame(() => {
-      setupSnaps(pageLayoutChange);
+      waitForFonts(() => setupSnaps(pageLayoutChange));
     });
   }
 };

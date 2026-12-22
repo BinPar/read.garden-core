@@ -25,6 +25,11 @@ export interface FlowState {
   columnGap: number;
 
   fontFamily: string;
+  /**
+   * Most of the text of the current chapter uses fonts embedded in the book, so
+   * changing `fontFamily` has no effect on it
+   */
+  usesBookFonts: boolean;
   fontSize: number;
   lineHeight: LineHeight;
   textAlign: TextAlign;
